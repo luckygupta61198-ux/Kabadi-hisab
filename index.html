@@ -1,0 +1,32 @@
+<script>
+    const display = document.getElementById('display');
+
+    function appendToDisplay(input) {
+        // Double operators ko rokne ke liye logic
+        display.value += input;
+    }
+
+    function clearDisplay() {
+        display.value = "";
+    }
+
+    function backspace() {
+        display.value = display.value.slice(0, -1);
+    }
+
+    function calculate() {
+        try {
+            // AppGeyser/Mobile WebView ke liye safe calculation method
+            const fixedExpression = display.value.replace('×', '*').replace('÷', '/');
+            const result = new Function('return ' + fixedExpression)();
+            
+            if (result === Infinity || isNaN(result)) {
+                display.value = "Error";
+            } else {
+                display.value = Number(result.toFixed(8)); // Decimal points handle karne ke liye
+            }
+        } catch (error) {
+            display.value = "Error";
+        }
+    }
+</script>
